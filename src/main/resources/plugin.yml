@@ -1,0 +1,18 @@
+name: NosmiCases
+version: 1.0
+main: ru.nosmiworld.nosmicases.NosmiCases
+api-version: '1.21'
+depend: [Vault]
+author: NosmiWorld
+
+commands:
+  cases:
+    description: Открыть меню кейсов
+  ncase:
+    description: Управление кейсами
+    permission: nosmicases.admin
+    permission-message: "&cУ вас нет прав!"
+
+permissions:
+  nosmicases.admin:
+    default: op
