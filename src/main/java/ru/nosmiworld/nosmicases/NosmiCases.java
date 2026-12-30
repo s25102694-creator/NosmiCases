@@ -98,7 +98,7 @@ public class NosmiCases extends JavaPlugin implements Listener, TabCompleter {
 
         caseRewards.put("allornothing", new Reward[]{
                 new Reward("&7Игрок &8(Ничего)", Material.COAL, 75, "nothing", "player", 10, 1),
-                new Reward("&#FF3B3B&lDOWNER &f(30 дней)", Material.NETHERITE_CHESTPLATE, 25, "timedrank", "DOWNER:30d", 125, 1)
+                new Reward("&#FF3B3B&lDOWNER &f(30 дней)", Material.NETHERITE_CHESTPLATE, 25, "timedrank", "DOWNER:2592000", 125, 1)
         });
 
         caseRewards.put("allitems", new Reward[]{
@@ -472,7 +472,7 @@ return;
 if (reward.type().equals("timedrank")) {
 String[] parts = reward.value().split(":");
 String rank = parts[0];
-String time = parts.length > 1 ? parts[1] : "30d";
+String time = parts.length > 1 ? parts[1] : "2592000";
 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "rp settimedrank " + p.getName() + " " + rank + " " + time);
 } else {
 Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "rp setrank " + p.getName() + " " + reward.value());
