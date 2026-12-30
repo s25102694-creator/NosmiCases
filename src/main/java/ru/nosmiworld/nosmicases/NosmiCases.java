@@ -239,16 +239,16 @@ inv.setItem(15, buildCaseIcon(p, "allitems", Material.DIAMOND_BLOCK, new String[
 p.openInventory(inv);
 }
 private ItemStack buildCaseIcon(Player p, String cid, Material mat, String[] desc) {
-int keys = getKeys(p.getName(), cid);
-var lore = new ArrayList();
-lore.add("");
-for (String line : desc) lore.add(color(line));
-lore.add("");
-lore.add(color("&#FFB700╔════════════════════════════╗"));
-lore.add(color("&#FFD700║ &fВаших ключей: &#55FF55&l" + keys + " шт."));
-lore.add(color("&#FFB700╚════════════════════════════╝"));
-lore.add(keys > 0 ? color("&a▶ Нажмите, чтобы открыть кейс!") : color("&c✖ У вас нет ключей от этого кейса"));
-return makeBtn(mat, getCaseTitle(cid), lore.toArray(new String[0]), cid);
+    int keys = getKeys(p.getName(), cid);
+    String[] lore = new String[desc.length + 6];
+    lore[0] = "";
+    for (int i = 0; i < desc.length; i++) lore[i + 1] = color(desc[i]);
+    lore[desc.length + 1] = "";
+    lore[desc.length + 2] = color("&#FFB700╔════════════════════════════╗");
+    lore[desc.length + 3] = color("&#FFD700║ &fВаших ключей: &#55FF55&l" + keys + " шт.");
+    lore[desc.length + 4] = color("&#FFB700╚════════════════════════════╝");
+    lore[desc.length + 5] = keys > 0 ? color("&a▶ Нажмите, чтобы открыть кейс!") : color("&c✖ У вас нет ключей от этого кейса");
+    return makeBtn(mat, getCaseTitle(cid), lore, cid);
 }
 @EventHandler
 public void onBlockInteract(PlayerInteractEvent e) {
